@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Ollama Chat - NeutralinoJS</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <h1><i class="fas fa-robot"></i> Ollama Chat</h1>
+          <div class="header-controls">
+            <select id="modelSelect" class="model-select">
+              <option value="">Select Model...</option>
+            </select>
+            <button id="refreshModels" class="btn btn-secondary" title="Refresh Models">
+              <i class="fas fa-sync-alt"></i>
+            </button>
+            <button id="settingsBtn" class="btn btn-secondary" title="Settings">
+              <i class="fas fa-cog"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Settings Overlay -->
+      <div id="settingsOverlay" class="settings-overlay hidden"></div>
+      
+      <!-- Settings Panel -->
+      <div id="settingsPanel" class="settings-panel hidden">
+        <div class="settings-content">
+          <div class="settings-header">
+            <h3>Settings</h3>
+            <button id="closeSettings" class="btn btn-icon" title="Close Settings">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="setting-group">
+            <label for="ollamaUrl">Ollama Server URL:</label>
+            <input type="text" id="ollamaUrl" value="http://localhost:11434" placeholder="http://localhost:11434" 
+                   spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">
+          </div>
+          <div class="setting-group">
+            <label for="systemPrompt">System Prompt:</label>
+            <textarea id="systemPrompt" placeholder="You are a helpful assistant..." rows="3"
+                      spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+          </div>
+          <div class="setting-group">
+            <label for="temperature">Temperature:</label>
+            <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+            <span id="temperatureValue">0.7</span>
+          </div>
+          <div class="setting-group">
+            <label for="contextSize">Context Size (tokens):</label>
+            <input type="range" id="contextSize" min="1024" max="32768" step="1024" value="8192">
+            <span id="contextSizeValue">8192</span>
+          </div>
+          <div class="setting-group">
+            <div class="setting-checkbox">
+              <input type="checkbox" id="enableWebSearch">
+              <label for="enableWebSearch">Enable Web Search</label>
+              <small>Allow the AI to search the web for current information</small>
+            </div>
+          </div>
+          <div class="setting-group">
+            <div class="setting-checkbox">
+              <input type="checkbox" id="enableThinking">
+              <label for="enableThinking">Enable Thinking Process</label>
+              <small>Show the AI's reasoning process before responses</small>
+            </div>
+          </div>
+          <div class="setting-actions">
+            <button id="saveSettings" class="btn btn-primary">
+              <i class="fas fa-save"></i> Save Settings
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Chat Area -->
+      <main class="main-content">
+        <div id="chatContainer" class="chat-container">
+          <div id="chatMessages" class="chat-messages">
+            <div class="welcome-message">
+              <i class="fas fa-robot"></i>
+              <h2>Welcome to Ollama Chat</h2>
+              <p>Select a model from the dropdown above and start chatting!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+          <div class="input-container">
+            <textarea 
+              id="messageInput" 
+              placeholder="Type your message here... (Shift+Enter for new line, Enter or Ctrl+Enter to send)"
+              rows="1"
+              spellcheck="false" 
+              autocomplete="off" 
+              autocorrect="off" 
+              autocapitalize="off"
+            ></textarea>
+            <button id="sendBtn" class="send-btn" disabled>
+              <i class="fas fa-paper-plane"></i>
+            </button>
+            <button id="stopBtn" class="stop-btn hidden">
+              <i class="fas fa-stop"></i>
+            </button>
+          </div>
+          <div class="input-actions">
+            <button id="clearChat" class="btn btn-outline">
+              <i class="fas fa-trash"></i> Clear Chat
+            </button>
+            <button id="exportChat" class="btn btn-outline">
+              <i class="fas fa-download"></i> Export
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Status Bar -->
+      <div id="statusBar" class="status-bar">
+        <span id="statusText">Ready</span>
+        <span id="tokenCount"></span>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+      <div class="loading-spinner">
+        <i class="fas fa-circle-notch fa-spin"></i>
+        <p>Loading models...</p>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.2/marked.min.js"></script>
+    <script src="/js/neutralino.js"></script>
+    <script src="/js/main.js"></script>
+  </body>
+</html>
